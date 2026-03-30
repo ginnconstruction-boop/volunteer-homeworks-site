@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 140" fill="none">
+  <rect width="620" height="140" rx="28" fill="#0b1b2f" />
+  <rect x="22" y="22" width="96" height="96" rx="24" fill="#102744" stroke="#d8ad54" stroke-width="2" />
+  <path d="M44 52h17l15 35 15-35h17L84 106H68L44 52Z" fill="#d8ad54" />
+  <text x="146" y="64" fill="#ffffff" font-family="'Palatino Linotype', Georgia, serif" font-size="38" font-weight="700">
+    Volunteer Homeworks
+  </text>
+  <text x="146" y="95" fill="#efd29a" font-family="'Segoe UI', Arial, sans-serif" font-size="18" letter-spacing="2">
+    HANDYMAN AND PROPERTY REPAIR
+  </text>
+</svg>

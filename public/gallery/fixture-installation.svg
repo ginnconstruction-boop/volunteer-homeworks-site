@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#f8f4ec" />
+  <rect x="0" y="0" width="1200" height="480" fill="#e8eef4" />
+  <rect x="120" y="250" width="500" height="380" rx="28" fill="#fffdf8" stroke="#d6dee8" stroke-width="8" />
+  <rect x="200" y="320" width="340" height="90" rx="22" fill="#17385d" />
+  <rect x="250" y="420" width="240" height="120" rx="24" fill="#d8ad54" />
+  <circle cx="370" cy="360" r="84" fill="#102744" stroke="#efd29a" stroke-width="18" />
+  <path d="M370 208v84" stroke="#102744" stroke-width="18" stroke-linecap="round" />
+  <path d="M900 250c96 0 174 78 174 174s-78 174-174 174-174-78-174-174 78-174 174-174Z" fill="#102744" />
+  <path d="M900 250v348" stroke="#d8ad54" stroke-width="18" stroke-linecap="round" />
+  <path d="M840 340l60 84 60-84" stroke="#efd29a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="760" y="680" fill="#0b1b2f" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700">
+    Fixture installation
+  </text>
+</svg>
