@@ -58,21 +58,29 @@ export default function BookAppointmentPage() {
           </div>
 
           <div className="info-card calendly-ready-card">
-            <p className="info-card-label">Calendly-ready section</p>
-            <h3>Drop a Calendly embed here when the scheduling link is live</h3>
+            <p className="info-card-label">Scheduling Support</p>
+            <h3>Prefer a direct call or quote request instead?</h3>
             <div className="calendly-shell">
               <div className="calendly-shell-top">
-                <span>Preferred future embed area</span>
-                <strong>Volunteer Homeworks scheduling widget</strong>
+                <span>Simple next steps</span>
+                <strong>Volunteer Homeworks scheduling help</strong>
               </div>
               <p>
-                This layout is ready for a Calendly inline embed or scheduling
-                script as soon as the booking link is available. Until then, use
-                the form or call directly to reserve time.
+                If a quick phone conversation is easier, call directly. If you
+                would rather send photos, a punch list, or timing details, email
+                is the best path to start the scheduling conversation.
               </p>
-              <a className="button button-primary" href={`tel:${siteConfig.phoneLink}`}>
-                Call to Book
-              </a>
+              <div className="inline-actions">
+                <a className="button button-primary" href={`tel:${siteConfig.phoneLink}`}>
+                  Call to Book
+                </a>
+                <a
+                  className="button button-secondary"
+                  href={`mailto:${siteConfig.email}?subject=Appointment%20Request`}
+                >
+                  Email the Project Details
+                </a>
+              </div>
             </div>
           </div>
         </div>
