@@ -17,7 +17,7 @@ export async function sendRequest(prev: FormState, data: FormData): Promise<Form
   if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) return fail("Check the email address. It should look like name@example.com.");
   if (!values.details && !jobs.length) return fail("Tick at least one repair or describe the job.");
 
-  const key = process.env.RESEND_API_KEY;
+  const key = process.env.ResendKey; // named this way in Vercel
   const from = process.env.CONTACT_FROM;
   const backup = `Your request was not sent. Please call ${site.phone} or email ${site.email}.`;
   if (!key || !from) return fail(backup);
