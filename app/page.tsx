@@ -17,6 +17,7 @@ export default function Home() {
           <div>
             <h1>A handyman for the list you keep putting off</h1>
             <p className="lead">Volunteer Homeworks does small home repairs in Hendersonville, Nashville and the towns around them.</p>
+            <p className="hero-price"><Link className="btn btn-gold" href="/instant-estimate">See a price range now</Link></p>
             <p className="hero-call">Rather talk? Call <a href={site.tel}>{site.phone}</a><br />{site.hours}</p>
           </div>
           <form className="paper" action="/contact">

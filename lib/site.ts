@@ -11,8 +11,9 @@ export const site = {
 
 export const nav = [
   { href: "/services", label: "Services" },
+  { href: "/instant-estimate", label: "Prices" },
   { href: "/service-area", label: "Service area" },
-  { href: "/blog", label: "Repair advice" },
+  { href: "/blog", label: "Advice" },
   { href: "/about", label: "About" },
 ];
 

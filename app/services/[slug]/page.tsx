@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumbs, Cta, JsonLd } from "@/components/ui";
+import { jobRange, jobs, MINIMUM } from "@/lib/estimate";
 import { meta, services, site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,6 +18,7 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
+  const prices = jobs.filter((j) => j.service === s.slug);
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: s.name, description: s.description, url: `${site.url}/services/${s.slug}`, provider: { "@id": `${site.url}/#business`, "@type": "HomeAndConstructionBusiness", name: site.name, telephone: site.phone }, areaServed: "Hendersonville, Nashville and Middle Tennessee" }} />
@@ -33,6 +35,10 @@ export default async function Page({ params }: Props) {
         <section><h2>What to send us</h2><ul>{s.send.map((j) => <li key={j}>{j}</li>)}</ul></section>
         <section className="prose"><h2>What we don’t do</h2><p>{s.limits}</p><p>If your home was built before 1978, please say so. Older paint can contain lead, which changes how the work has to be done.</p></section>
       </div></div>
+      {prices.length ? <section className="wrap block prose prices"><h2>Typical price ranges</h2>
+        <dl>{prices.map((j) => <div key={j.id}><dt>{j.name}<span>{j.includes}</span></dt><dd>{jobRange(j)}</dd></div>)}</dl>
+        <p>Labor only, for that job on its own visit. The ${MINIMUM} minimum covers the whole visit, so adding a small job can cost less than booking it alone. <Link href="/instant-estimate">Price your whole list</Link>.</p>
+      </section> : null}
       <section className="wrap block prose"><h2>Common questions</h2>{s.faq.map((f) => <div key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>)}
         <h2>Often on the same list</h2><ul>{s.related.map((r) => <li key={r}><Link href={`/services/${r}`}>{services.find((x) => x.slug === r)!.name}</Link></li>)}</ul>
         <p>We work in Hendersonville, Nashville and nearby. <Link href="/service-area">Check your town</Link>.</p>
