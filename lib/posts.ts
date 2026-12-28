@@ -6,6 +6,63 @@ export type Post = {
 
 export const posts: readonly Post[] = [
   {
+    slug: "why-is-my-ceiling-fan-wobbling",
+    related: "ceiling-fan-light-replacement",
+    title: "Why Is My Ceiling Fan Wobbling?",
+    description: "A little sway is common. A fan that shakes at the ceiling is not. What to check, in order, and when to replace the fan.",
+    published: "December 28, 2026",
+    isoDate: "2026-12-28",
+    sections: [
+      { heading: "First, look at the ceiling", paragraphs: ["Watch the fan from across the room while it runs. If the blades dip a little but the cover at the ceiling stays still, you can work through the checks below.", "If the cover or the mount itself is moving, turn the fan off and leave it off until someone has looked at it. The bracket may be loose, or the box above it may not be made to hold a fan. That’s how fans come down."] },
+      { heading: "Four checks, easiest first", paragraphs: ["Turn the fan off at the breaker, let the blades stop, and use a steady ladder."], bullets: ["Dust: a thick layer on some blades and not others throws the balance off, so wipe them all down", "Screws: snug every screw where the blades meet their arms and where the arms meet the motor", "Blade height: measure from the ceiling to the same spot on each blade. One that’s clearly different has a bent arm or a warped blade", "Balance: many hardware stores sell a small kit with a clip and stick-on weights, and its instructions walk you through finding the light blade"] },
+      { heading: "When to replace the fan", paragraphs: ["Some fans aren’t worth chasing. A new one makes more sense when:"], bullets: ["Blades are warped or an arm is cracked, and matching parts aren’t sold anymore", "The motor hums, grinds or gets hot", "It’s an indoor fan on a damp porch, where the blades have started to droop", "It still wobbles after you’ve cleaned, tightened and balanced it"] },
+      { heading: "When it’s an electrician’s job", paragraphs: ["Stop and call a licensed electrician if a breaker trips, a switch buzzes, or you see scorched or brittle wires. The same goes if the ceiling box needs to be changed for one rated to hold a fan and that means new wiring."] },
+    ],
+  },
+  {
+    slug: "when-to-recaulk-a-tub",
+    related: "caulking-weatherproofing",
+    title: "When to Recaulk a Tub, and Why Caulk Turns Black",
+    description: "Black spots, gaps and peeling edges mean different things. How to tell if tub caulk can be cleaned or has to be replaced.",
+    published: "December 28, 2026",
+    isoDate: "2026-12-28",
+    sections: [
+      { heading: "Clean it or replace it?", paragraphs: ["Scrub a small spot with bathroom cleaner and let it dry. If the black comes off and the caulk is still stuck down on both edges, it only needed cleaning.", "If the stain is inside the caulk or behind it, scrubbing won’t reach it. Replace it then, and also if you see:"], bullets: ["A gap between the caulk and the tub or tile", "An edge that lifts when you press beside it with a fingernail", "Cracks, or pieces missing", "New caulk smeared over old"] },
+      { heading: "Why it turns black", paragraphs: ["The black is usually mold or mildew, and it needs moisture to grow. Bathrooms that stay damp give it plenty.", "Run the fan or open a window during showers and for a while after, and clean the joint often. The EPA’s advice for bathrooms is much the same: more ventilation and more frequent cleaning."] },
+      { heading: "What makes new caulk last", paragraphs: ["Most caulk that fails early went over something it couldn’t stick to. The prep matters more than the bead."], bullets: ["Take out all the old caulk, not just the loose parts", "Clean off any mold and soap film, then let the joint dry completely. Don’t caulk over mold", "Use caulk labeled for tubs and showers. Pure silicone lasts well in wet spots but can’t be painted", "Fill the tub with water before you caulk where it meets the wall, so the joint is at its widest", "Keep it dry for as long as the label says before anyone showers"] },
+      { heading: "When caulk won’t fix it", paragraphs: ["Caulk seals a joint. It can’t repair what’s behind one. Loose tiles, a wall that gives when you press it, a soft floor beside the tub or a stain on the ceiling below all mean water has already gotten through. Find the leak first, because fresh caulk can hide the problem while it keeps growing.", "Never mix bleach with ammonia or other cleaners while you’re scrubbing. The fumes are dangerous."] },
+    ],
+  },
+  {
+    slug: "drywall-cracks-when-to-worry",
+    related: "drywall-repair",
+    title: "Drywall Cracks: Which Ones Matter?",
+    description: "Most drywall cracks are cosmetic. How to read the width, direction and location, and the signs that call for an engineer before a patch.",
+    published: "December 28, 2026",
+    isoDate: "2026-12-28",
+    sections: [
+      { heading: "Cracks that are usually cosmetic", paragraphs: ["Houses move a little as seasons change and lumber dries. The drywall shows it first. These are common and can be patched:"], bullets: ["Hairline cracks that follow a straight seam between two sheets", "Fine cracks in the corner where two walls meet", "Small round bumps or circles, which are screws or nails backing out", "A thin line where the wall meets the ceiling that opens in winter and closes in summer"] },
+      { heading: "Cracks to have checked first", paragraphs: ["Get an opinion from a structural engineer or foundation specialist before patching if you see:"], bullets: ["A crack wider than about 1/8 inch, or one side sitting higher than the other", "Diagonal cracks running from the corners of doors or windows, especially several of them", "A crack that comes back or keeps growing after a repair", "Cracks along with doors that suddenly stick, sloping floors or stair-step cracks in outside brick", "A ceiling that sags. Keep people out from under it"] },
+      { heading: "Not sure? Mark it and wait", paragraphs: ["Draw a light pencil line across each end of the crack and write the date. Take a photo with a ruler next to it. Look again in a month, and again after the season changes.", "If it hasn’t moved, patch it. If it has, you now have a record to show the engineer."] },
+      { heading: "Why patches crack again", paragraphs: ["Filling a crack with spackle alone rarely lasts, because the seam still moves a little. A lasting repair means cutting out the loose material, bedding tape in joint compound, and building up thin coats that dry in between.", "A brown stain or soft drywall means water. Fix the leak and let the wall dry before anyone patches it.", "In an older home, don’t sand until you know what’s there. Paint from before 1978 can contain lead, and some older joint compound contains asbestos. A lab can test a small sample."] },
+    ],
+  },
+  {
+    slug: "how-to-fix-a-sagging-gate",
+    related: "deck-fence-gate-repair",
+    title: "Why Gates Sag, and How They Get Fixed",
+    description: "A gate that drags has a loose hinge, a leaning post or a frame out of square. How to tell which one you have and what fixes it.",
+    published: "December 28, 2026",
+    isoDate: "2026-12-28",
+    sections: [
+      { heading: "Find out what moved", paragraphs: ["Open the gate halfway and lift the latch end gently. What moves tells you where the problem is."], bullets: ["The hinges shift against the wood: loose or undersized screws", "The post rocks: the post is loose in the ground, or rotted at the bottom", "Nothing shifts, but the gate isn’t square: the frame has racked, which means it has slumped into a slanted shape"] },
+      { heading: "Loose hinges", paragraphs: ["This is the easy one. Longer exterior screws, or bolts that go all the way through, will usually hold where short screws have pulled out. If the hinge is small for the gate, a heavier one is worth the few extra dollars."] },
+      { heading: "A frame that’s out of square", paragraphs: ["Gates need a diagonal to hold their shape, and the direction matters.", "A wooden brace works by pushing. It should run from the bottom corner on the hinge side up to the top corner on the latch side. A cable with a turnbuckle works by pulling, so it goes the other way, from the top corner on the hinge side down to the bottom corner on the latch side.", "Many sagging gates have the wooden brace in backward or don’t have one at all."] },
+      { heading: "A post that leans or rots", paragraphs: ["No hinge or brace can make up for a bad post. Press a screwdriver into the wood right at ground level. If it sinks in, the post needs replacing. If the wood is solid but the post rocks, it may only need to be reset.", "Before anyone digs a post hole, call 811 a few business days ahead. It’s free, and the utility companies come mark their buried lines."] },
+      { heading: "Pool gates are different", paragraphs: ["A gate around a pool is a safety device. If it doesn’t swing closed and latch by itself every time, keep children away from it and get it fixed right away. Ask your local codes office what the latch and hinges have to do."] },
+    ],
+  },
+  {
     slug: "why-is-my-door-sticking",
     related: "door-trim-repair",
     title: "Why Is My Door Sticking? How to Find the Cause",
