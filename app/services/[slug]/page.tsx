@@ -30,7 +30,7 @@ export default async function Page({ params }: Props) {
         <p className="actions"><Link className="btn btn-navy" href={`/contact?job=${encodeURIComponent(s.name)}`}>Request an estimate</Link><a className="btn btn-quiet" href={site.tel}>Call {site.phone}</a></p>
       </div>
       <div className="wrap block split">
-        <section><h2>What we fix</h2><ul className="checks">{s.jobs.map((j) => <li key={j}>{j}</li>)}</ul></section>
+        <section><h2>Jobs we take on</h2><ul className="checks">{s.jobs.map((j) => <li key={j}>{j}</li>)}</ul></section>
         <section className="prose"><h2>{s.noticing.heading}</h2>{s.noticing.body.map((p) => <p key={p}>{p}</p>)}</section>
       </div>
       <div className="tint"><div className="wrap block split">
