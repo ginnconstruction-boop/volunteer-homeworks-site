@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumbs, Cta, JsonLd } from "@/components/ui";
+import { posts } from "@/lib/posts";
 import { meta, services, site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,6 +18,7 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
+  const guides = posts.filter((p) => p.related === s.slug);
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: s.name, description: s.description, url: `${site.url}/services/${s.slug}`, provider: { "@id": `${site.url}/#business`, "@type": "HomeAndConstructionBusiness", name: site.name, telephone: site.phone }, areaServed: "Hendersonville, Nashville and Middle Tennessee" }} />
@@ -35,6 +37,7 @@ export default async function Page({ params }: Props) {
       </div></div>
       <section className="wrap block prose"><h2>Common questions</h2>{s.faq.map((f) => <div key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>)}
         <h2>Often on the same list</h2><ul>{s.related.map((r) => <li key={r}><Link href={`/services/${r}`}>{services.find((x) => x.slug === r)!.name}</Link></li>)}</ul>
+        {guides.length ? <><h2>Read before you book</h2><ul>{guides.map((p) => <li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.title}</Link></li>)}</ul></> : null}
         <p>We work in Hendersonville, Nashville and nearby. <Link href="/service-area">Check your town</Link>.</p>
       </section>
       <Cta />
