@@ -79,6 +79,7 @@ a { color: var(--navy); text-underline-offset: .2em; text-decoration-color: var(
 .slip .lines { margin: 0 0 1.25rem; } .lines li { border-top: 1px solid #3d5478; padding: .5rem 0; margin: 0; } .clear { display: block; margin: .6rem auto 0; padding: .6rem; border: 0; background: none; color: #fff; font: inherit; text-decoration: underline; cursor: pointer; }
 .prices dl { margin: 0 0 1.25rem; } .prices dl div { display: flex; justify-content: space-between; gap: 1.5rem; border-top: 1px solid var(--rule); padding: .8rem 0; } .prices dt { font-weight: 600; } .prices dt span { display: block; font-weight: 400; font-size: 1rem; } .prices dd { margin: 0; font-weight: 700; white-space: nowrap; color: var(--navy); } .prices { padding-bottom: 0; }
 .priced { background: var(--mist); padding: 1rem 1.2rem; margin-bottom: 1.25rem; } .priced h3 { font-size: 1.25rem; } .priced ul { margin-bottom: .5rem; } .priced p { margin: 0; font-weight: 600; } .priced a { font-weight: 400; }
+.lead + section { margin-top: 2.25rem; }
 .prose h3 { margin-top: 1.5rem; }
 @media (max-width: 860px) {
   .contact { grid-template-rows: none; } .contact .paper { grid-column: 1; grid-row: auto; }

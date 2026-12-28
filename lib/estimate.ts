@@ -1,7 +1,7 @@
 // Instant estimate prices. To change a price, edit the hours here; every page and the form email use this list.
 const RATE = 85; // dollars per hour, labor only
 export const MINIMUM = 150; // once per visit
-export const CALL_ABOVE = 2000; // bigger lists get a call instead of a number
+export const CALL_ABOVE = 1500; // bigger lists get a call instead of a number
 const MAX_QTY = 10;
 
 export type Job = { id: string; name: string; many: string; hours: [low: number, high: number]; includes: string; service: string };
