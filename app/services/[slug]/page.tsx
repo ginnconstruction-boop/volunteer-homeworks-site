@@ -1,0 +1,43 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Crumbs, Cta, JsonLd } from "@/components/ui";
+import { meta, services, site } from "@/lib/site";
+
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+export const generateStaticParams = () => services.map(({ slug }) => ({ slug }));
+
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const s = services.find((x) => x.slug === slug);
+  return s ? meta(s.title, s.description, `/services/${s.slug}`) : {};
+}
+
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const s = services.find((x) => x.slug === slug);
+  if (!s) notFound();
+  return (
+    <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: s.name, description: s.description, url: `${site.url}/services/${s.slug}`, provider: { "@id": `${site.url}/#business`, "@type": "HomeAndConstructionBusiness", name: site.name, telephone: site.phone }, areaServed: "Hendersonville, Nashville and Middle Tennessee" }} />
+      <div className="wrap page-head">
+        <Crumbs trail={[{ name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }]} />
+        <h1>{s.h1}</h1><p className="lead">{s.intro}</p>
+        <p className="actions"><Link className="btn btn-navy" href={`/contact?job=${encodeURIComponent(s.name)}`}>Request an estimate</Link><a className="btn btn-quiet" href={site.tel}>Call {site.phone}</a></p>
+      </div>
+      <div className="wrap block split">
+        <section><h2>What we fix</h2><ul className="checks">{s.jobs.map((j) => <li key={j}>{j}</li>)}</ul></section>
+        <section className="prose"><h2>{s.noticing.heading}</h2>{s.noticing.body.map((p) => <p key={p}>{p}</p>)}</section>
+      </div>
+      <div className="tint"><div className="wrap block split">
+        <section><h2>What to send us</h2><ul>{s.send.map((j) => <li key={j}>{j}</li>)}</ul></section>
+        <section className="prose"><h2>What we don’t do</h2><p>{s.limits}</p><p>If your home was built before 1978, please say so. Older paint can contain lead, which changes how the work has to be done.</p></section>
+      </div></div>
+      <section className="wrap block prose"><h2>Common questions</h2>{s.faq.map((f) => <div key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>)}
+        <h2>Often on the same list</h2><ul>{s.related.map((r) => <li key={r}><Link href={`/services/${r}`}>{services.find((x) => x.slug === r)!.name}</Link></li>)}</ul>
+        <p>We work in Hendersonville, Nashville and nearby. <Link href="/service-area">Check your town</Link>.</p>
+      </section>
+      <Cta />
+    </>
+  );
+}

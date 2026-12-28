@@ -1,106 +1,30 @@
-import type { Metadata } from "next";
-import { ContactForm } from "@/components/contact-form";
-import { PageHero } from "@/components/page-hero";
-import { SchemaScript } from "@/components/schema-script";
-import { SectionHeading } from "@/components/section-heading";
-import { buildMetadata } from "@/lib/seo";
-import { businessHours, localBusinessSchema, siteConfig } from "@/lib/site-content";
+import Link from "next/link";
+import { Crumbs } from "@/components/ui";
+import { meta, services, site } from "@/lib/site";
+import { ContactForm } from "./form";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Contact",
-  description:
-    "Contact Volunteer Homeworks for handyman service, repair quotes, scheduling, and project questions in Middle Tennessee.",
-  path: "/contact",
-});
+export const metadata = meta("Request a Handyman Estimate", "Send your repair list to Volunteer Homeworks in Hendersonville, TN, or call 615-613-5169, Monday to Friday, 8 AM to 5 PM.", "/contact");
 
-export default function ContactPage() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ job?: string | string[] }> }) {
+  const { job } = await searchParams;
+  const picked = [job ?? []].flat().map((j) => j.slice(0, 80)).slice(0, 10);
+  const options = [...new Set([...picked, ...services.map((s) => s.name)])];
   return (
-    <>
-      <SchemaScript data={localBusinessSchema} />
-      <section className="hero-surface hero-interior">
-        <div className="site-shell">
-          <PageHero
-            eyebrow="Contact"
-            title="Talk through the repair list, request a quote, or schedule the next step"
-            description="Volunteer Homeworks is easy to reach by phone or email, and the contact form below can package your project details into a ready-to-send message."
-          />
-        </div>
-      </section>
-
-      <section className="section section-light">
-        <div className="site-shell contact-layout">
-          <div>
-            <SectionHeading
-              eyebrow="Get in Touch"
-              title="Reach Volunteer Homeworks directly"
-              description="Use whichever option is easiest for you. If you already have photos or a short punch list, email is a great place to start."
-            />
-            <div className="contact-grid">
-              <article className="contact-card">
-                <span className="contact-label">Phone</span>
-                <a className="contact-link" href={`tel:${siteConfig.phoneLink}`}>
-                  {siteConfig.phoneDisplay}
-                </a>
-                <p>Click to call and talk through your repair needs.</p>
-              </article>
-              <article className="contact-card">
-                <span className="contact-label">Email</span>
-                <a className="contact-link" href={`mailto:${siteConfig.email}`}>
-                  {siteConfig.email}
-                </a>
-                <p>Great for project photos, punch lists, and quote requests.</p>
-              </article>
-              <article className="contact-card">
-                <span className="contact-label">Service Area</span>
-                <span className="contact-link">{siteConfig.serviceArea}</span>
-                <p>Serving homeowners across the Middle Tennessee region.</p>
-              </article>
-            </div>
-
-            <div className="map-card">
-              <div className="map-card-header">
-                <div>
-                  <p className="info-card-label">Map</p>
-                  <h3>Middle Tennessee service coverage</h3>
-                </div>
-              </div>
-              <div className="map-frame">
-                <iframe
-                  title="Volunteer Homeworks service area map"
-                  src="https://www.google.com/maps?q=Middle+Tennessee&output=embed"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </div>
-            </div>
-          </div>
-
-          <aside className="contact-sidebar">
-            <div className="info-card">
-              <p className="info-card-label">Contact Form</p>
-              <h3>Share the project details</h3>
-              <p>
-                This form packages the details into a ready-to-send email so you
-                can open your preferred mail app with the message already drafted.
-              </p>
-              <ContactForm />
-            </div>
-
-            <div className="info-card">
-              <p className="info-card-label">Business Hours</p>
-              <h3>Best times to reach out</h3>
-              <ul className="hours-list">
-                {businessHours.map((entry) => (
-                  <li key={entry.day}>
-                    <span>{entry.day}</span>
-                    <strong>{entry.hours}</strong>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-        </div>
-      </section>
-    </>
+    <div className="wrap block split contact">
+      <div className="intro">
+        <Crumbs trail={[{ name: "Request an estimate", path: "/contact" }]} />
+        <h1>Request an estimate</h1>
+        <p className="lead">Tell us what needs fixing and where.</p>
+      </div>
+      <ContactForm options={options} picked={picked} />
+      <div className="direct">
+        <h2>Or reach us directly</h2>
+        <p className="big"><a href={site.tel}>{site.phone}</a></p>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a><br />{site.hours}</p>
+        <h2>Photos help</h2>
+        <p>Email a wide shot and a close-up of each repair. Please don’t include people or anything private.</p>
+        <p><Link href="/service-area">See where we work</Link></p>
+      </div>
+    </div>
   );
 }

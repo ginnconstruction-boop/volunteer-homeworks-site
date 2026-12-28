@@ -1,96 +1,35 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { SchemaScript } from "@/components/schema-script";
-import { buildMetadata, siteUrl } from "@/lib/seo";
-import { blogPosts } from "@/lib/site-content";
+import { Crumbs, Cta, JsonLd } from "@/components/ui";
+import { posts } from "@/lib/posts";
+import { meta, services, site } from "@/lib/site";
 
-type BlogPostPageProps = {
-  params: {
-    slug: string;
-  };
-};
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+export const generateStaticParams = () => posts.map(({ slug }) => ({ slug }));
 
-export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const p = posts.find((x) => x.slug === slug);
+  return p ? { ...meta(p.title, p.description, `/blog/${p.slug}`), title: { absolute: p.title } } : {};
 }
 
-export function generateMetadata({ params }: BlogPostPageProps): Metadata {
-  const post = blogPosts.find((entry) => entry.slug === params.slug);
-
-  if (!post) {
-    return buildMetadata({
-      title: "Blog",
-      description: "Volunteer Homeworks blog article",
-      path: "/blog",
-    });
-  }
-
-  return buildMetadata({
-    title: post.title,
-    description: post.description,
-    path: `/blog/${post.slug}`,
-  });
-}
-
-export default function BlogPostPage({ params }: BlogPostPageProps) {
-  const post = blogPosts.find((entry) => entry.slug === params.slug);
-
-  if (!post) {
-    notFound();
-  }
-
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.isoDate,
-    author: {
-      "@type": "Organization",
-      name: "Volunteer Homeworks",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Volunteer Homeworks",
-      url: siteUrl,
-    },
-    mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
-  };
-
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const p = posts.find((x) => x.slug === slug);
+  if (!p) notFound();
+  const rel = services.find((s) => s.slug === p.related)!;
+  const org = { "@type": "Organization", name: site.name, url: site.url };
   return (
     <>
-      <SchemaScript data={articleSchema} />
-      <section className="hero-surface hero-interior">
-        <div className="site-shell article-hero">
-          <p className="eyebrow">Volunteer Homeworks Blog</p>
-          <h1>{post.title}</h1>
-          <div className="article-meta">
-            <span>{post.published}</span>
-            <span>{post.readingTime}</span>
-          </div>
-          <p>{post.description}</p>
-        </div>
-      </section>
-
-      <section className="section section-light">
-        <div className="site-shell article-layout">
-          {post.sections.map((section) => (
-            <section className="article-section" key={section.heading}>
-              <h2>{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              {section.bullets ? (
-                <ul>
-                  {section.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-              ) : null}
-            </section>
-          ))}
-        </div>
-      </section>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.isoDate, author: org, publisher: org, mainEntityOfPage: `${site.url}/blog/${p.slug}` }} />
+      <article className="wrap block prose">
+        <Crumbs trail={[{ name: "Repair advice", path: "/blog" }, { name: p.title, path: `/blog/${p.slug}` }]} />
+        <h1>{p.title}</h1><p>Published {p.published}</p><p className="lead">{p.description}</p>
+        {p.sections.map((s) => <section key={s.heading}><h2>{s.heading}</h2>{s.paragraphs.map((t) => <p key={t}>{t}</p>)}{s.bullets ? <ul>{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul> : null}</section>)}
+        <p>Need a hand with it? See <Link href={`/services/${rel.slug}`}>{rel.name.toLowerCase()}</Link>.</p>
+      </article>
+      <Cta />
     </>
   );
 }

@@ -1,11 +1,7 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
-    sitemap: "https://volunteerhomeworks.com/sitemap.xml",
-  };
+  const live = process.env.VERCEL_ENV === "production";
+  return { rules: { userAgent: "*", ...(live ? { allow: "/" } : { disallow: "/" }) }, sitemap: `${site.url}/sitemap.xml` };
 }

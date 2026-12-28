@@ -1,76 +1,25 @@
-import type { Metadata } from "next";
-import { PageHero } from "@/components/page-hero";
-import { SectionHeading } from "@/components/section-heading";
-import { buildMetadata } from "@/lib/seo";
-import { serviceAreas, siteValues } from "@/lib/site-content";
+import Link from "next/link";
+import { Crumbs, Cta } from "@/components/ui";
+import { meta, site } from "@/lib/site";
 
-export const metadata: Metadata = buildMetadata({
-  title: "About",
-  description:
-    "Learn about Volunteer Homeworks, a warm, dependable handyman and property repair business serving Middle Tennessee.",
-  path: "/about",
-});
+export const metadata = meta("About Our Hendersonville Handyman Business", "Volunteer Homeworks is a new handyman business based in Hendersonville, Tennessee, set up for the small repairs larger contractors pass over.", "/about");
 
-export default function AboutPage() {
+export default function Page() {
   return (
     <>
-      <section className="hero-surface hero-interior">
-        <div className="site-shell">
-          <PageHero
-            eyebrow="About Volunteer Homeworks"
-            title="A local repair partner with a calm, trustworthy way of working"
-            description="Volunteer Homeworks is built for homeowners who want practical help, respectful communication, and repair work that feels organized from the first call forward."
-          />
-        </div>
-      </section>
-
-      <section className="section section-light">
-        <div className="site-shell two-column-layout">
-          <div>
-            <SectionHeading
-              eyebrow="Who We Serve"
-              title="Support for homeowners, rental owners, and busy families"
-              description="Volunteer Homeworks is especially useful for the projects that are too important to ignore but too small to hand off to a large remodeling crew."
-            />
-            <p className="body-copy">
-              Think interior fixes, repair punch lists, move-in or move-out work,
-              maintenance catch-up, fixture changes, and property-ready details that
-              make a home feel buttoned up again.
-            </p>
-          </div>
-          <div className="info-card">
-            <p className="info-card-label">Service area</p>
-            <h3>Middle Tennessee coverage</h3>
-            <div className="chip-list" role="list">
-              {serviceAreas.map((area) => (
-                <span className="chip" key={area} role="listitem">
-                  {area}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-dark">
-        <div className="site-shell">
-          <SectionHeading
-            eyebrow="Core Values"
-            title="The standards behind every appointment"
-            description="Volunteer Homeworks is designed to feel approachable and professional at the same time."
-            light
-          />
-          <div className="trust-grid">
-            {siteValues.map((value) => (
-              <article className="trust-card" key={value.title}>
-                <span className="trust-tag">{value.tag}</span>
-                <h3>{value.title}</h3>
-                <p>{value.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <div className="wrap page-head"><Crumbs trail={[{ name: "About", path: "/about" }]} /><h1>A new local business for small repairs</h1><p className="lead">Volunteer Homeworks is based in Hendersonville and set up for jobs that are too small for a remodeling company.</p></div>
+      <div className="wrap block prose">
+        <h2>Why small jobs</h2>
+        <p>One sticking door is easy to live with. So is a cracked bead of caulk, or a gate you have to lift to close. Add them up and the house starts to feel neglected, but no single one seems worth a phone call.</p>
+        <p>That’s the work we want. Put it all on one list and we’ll go through it together.</p>
+        <h2>What to expect from us</h2>
+        <ul><li>A straight answer when a job isn’t right for us</li><li>Care around your family, your pets and your floors</li><li>A cleaned-up work area at the end</li></ul>
+        <h2>No reviews yet, and we’ll say so</h2>
+        <p>We’re new, so you won’t find borrowed photos or made-up testimonials here. Real job photos and real customer reviews will go up as the work gets done.</p>
+        <h2>Reach us</h2>
+        <p>Call <a href={site.tel}>{site.phone}</a>, {site.hours}, or <Link href="/contact">send your list</Link>.</p>
+      </div>
+      <Cta />
     </>
   );
 }
