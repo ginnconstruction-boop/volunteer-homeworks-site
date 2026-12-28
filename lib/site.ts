@@ -147,7 +147,31 @@ export const services: Service[] = [
       { q: "Do you supply the shelves or hardware?", a: "Tell us what you have in mind when you send your list. It’s usually easiest when you’ve picked the item you like, and we can talk through anchors and brackets." },
       { q: "Can you mount on tile?", a: "Often, yes. There’s always some risk of a tile cracking, so we’ll talk about placement and any spare tile before drilling." },
     ],
-    related: ["drywall-repair", "door-trim-repair"],
+    related: ["tv-mounting", "drywall-repair"],
+  },
+  {
+    slug: "tv-mounting",
+    name: "TV mounting",
+    title: "TV Mounting in Hendersonville & Nashville, TN",
+    description: "TVs mounted level and into solid backing on drywall, brick or stone, with the cords tidied. Hendersonville, Nashville and nearby towns.",
+    h1: "TV mounting, level and solidly fixed",
+    intro: "A TV on the wall is only as good as what the bracket is screwed into. We find the framing, set the height with you and check for level before the screen goes up.",
+    jobs: ["Fixed, tilting and full-motion mounts", "Mounting on drywall over wood studs", "Mounting on brick or stone", "Cord covers that run down the wall and can be painted", "Shelves for a soundbar or cable box", "Taking down an old mount and patching the holes"],
+    noticing: {
+      heading: "Settle these before you buy the mount",
+      body: [
+        "Match the mount to the TV. The TV’s manual lists its weight and its VESA size, which is the spacing of the bolt holes on the back. The mount has to cover both.",
+        "Sit where you’ll watch from and pick the height. The middle of the screen near seated eye level is comfortable for most people, and that’s often lower than expected.",
+        "Over a fireplace is harder on the neck and the TV. Run the fire for an hour and feel the wall where the screen would go. If it’s hot to the touch, pick another wall, and check the TV’s manual for its temperature limit.",
+      ],
+    },
+    send: ["The TV’s size and model", "A link to the mount, if you have one", "A photo of the whole wall, with the nearest outlet showing", "What the wall is made of, if you know", "How you’d like the cords handled"],
+    limits: "A TV’s power cord can’t be run loose inside a wall. If you want an outlet behind the screen, a licensed electrician needs to add it first. We can mount the TV once that’s done, or run the cords in a cover on the surface of the wall.",
+    faq: [
+      { q: "Do I need to buy the mount?", a: "It’s easiest if you do. Send us the link before you open the box, and we’ll check it against your TV and your wall." },
+      { q: "Can you mount a TV where there’s no stud?", a: "It depends on the wall, the TV and the mount. A heavy TV or a full-motion arm needs solid framing or masonry behind it. If your spot doesn’t have that, we’ll talk about moving it over or using a wider bracket." },
+    ],
+    related: ["shelf-mirror-hardware-installation", "drywall-repair"],
   },
   {
     slug: "rental-turnover-repairs",

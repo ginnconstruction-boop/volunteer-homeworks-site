@@ -2,12 +2,12 @@ import Link from "next/link";
 import { Crumbs, Cta } from "@/components/ui";
 import { meta, services } from "@/lib/site";
 
-export const metadata = meta("Handyman Services in Hendersonville & Nashville", "The small repairs Volunteer Homeworks does: drywall, painting, doors, decks, caulking, shelves, fans, lights, faucets, toilets and rentals.", "/services");
+export const metadata = meta("Handyman Services in Hendersonville & Nashville", "The small repairs Volunteer Homeworks does: drywall, painting, doors, decks, caulking, shelves, TVs, fans, lights, faucets, toilets and rentals.", "/services");
 
 export default function Page() {
   return (
     <>
-      <div className="wrap page-head"><Crumbs trail={[{ name: "Services", path: "/services" }]} /><h1>Handyman services</h1><p className="lead">Nine kinds of small job, inside and out. If your list crosses several of them, send it as one.</p></div>
+      <div className="wrap page-head"><Crumbs trail={[{ name: "Services", path: "/services" }]} /><h1>Handyman services</h1><p className="lead">Ten kinds of small job, inside and out. If your list crosses several of them, send it as one.</p></div>
       <div className="wrap block service-rows">
         {services.map((s) => (
           <section key={s.slug}><h2><Link href={`/services/${s.slug}`}>{s.name}</Link></h2><ul>{s.jobs.map((j) => <li key={j}>{j}</li>)}</ul></section>
