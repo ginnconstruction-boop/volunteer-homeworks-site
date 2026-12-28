@@ -4,7 +4,7 @@ import { MINIMUM } from "@/lib/estimate";
 import { meta } from "@/lib/site";
 import { Estimator } from "./estimator";
 
-export const metadata = meta("Instant Handyman Estimate, Hendersonville & Nashville", "See a price range for common repairs before you call: ceiling fans, toilets, faucets, drywall, painting, doors and decks. No contact details needed.", "/instant-estimate");
+export const metadata = meta("Instant Handyman Estimate, Hendersonville & Nashville", "See a price range for common repairs before you call: ceiling fans, toilets, faucets, TVs, drywall, painting and doors. No contact details needed.", "/instant-estimate");
 
 export default function Page() {
   return (
@@ -35,7 +35,7 @@ export default function Page() {
       </div></div>
       <section className="wrap block prose">
         <h2>Don’t see your job?</h2>
-        <p>These are the jobs we can price without looking. Everything else on our <Link href="/services">services list</Link> needs a photo or a conversation first, so <Link href="/contact">describe it to us</Link>.</p>
+        <p>These are the jobs we can usually price without looking. Everything else on our <Link href="/services">services list</Link> needs a photo or a conversation first, so <Link href="/contact">describe it to us</Link>.</p>
         <p>The fixture prices are for replacing something that’s already there. A fan, light, toilet or faucet in a new spot needs a licensed electrician or plumber.</p>
       </section>
     </>

@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { sendRequest, type FormState } from "./actions";
 
-export function ContactForm({ options, picked, priced }: { options: string[]; picked: string[]; priced: { raw: string[]; lines: string[]; range: string | null } | null }) {
+export function ContactForm({ options, picked, priced }: { options: string[]; picked: string[]; priced: { raw: string[]; lines: string[]; summary: string } | null }) {
   const [state, action, pending] = useActionState<FormState, FormData>(sendRequest, { status: "idle", attempt: 0 });
   if (state.status === "sent") return <div className="paper" role="status"><h2>Request sent</h2><p>Your list is on its way to us. To add photos, email them to volunteerhomeworks@gmail.com.</p></div>;
   const v = state.values ?? {};
@@ -16,7 +16,7 @@ export function ContactForm({ options, picked, priced }: { options: string[]; pi
         <div className="priced">
           <h3>From your price range</h3>
           <ul>{priced.lines.map((l) => <li key={l}>{l}</li>)}</ul>
-          <p>{priced.range ? `${priced.range}, labor only` : "We’ll talk through the price"}. <a href="/instant-estimate">Start the list again</a></p>
+          <p>{priced.summary}. <a href="/instant-estimate">Start the list again</a></p>
           {priced.raw.map((r) => <input key={r} type="hidden" name="item" value={r} />)}
         </div>
       ) : null}

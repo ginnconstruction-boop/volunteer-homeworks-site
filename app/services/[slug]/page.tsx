@@ -35,7 +35,7 @@ export default async function Page({ params }: Props) {
       </div>
       <div className="tint"><div className="wrap block split">
         <section><h2>What to send us</h2><ul>{s.send.map((j) => <li key={j}>{j}</li>)}</ul></section>
-        <section className="prose"><h2>What we don’t do</h2><p>{s.limits}</p><p>If your home was built before 1978, please say so. Older paint can contain lead, which changes how the work has to be done.</p></section>
+        <section className="prose"><h2>{s.limitsHeading ?? "What we don’t do"}</h2><p>{s.limits}</p><p>If your home was built before 1978, please say so. Older paint can contain lead, which changes how the work has to be done.</p></section>
       </div></div>
       {prices.length ? <section className="wrap block prose prices"><h2>Typical price ranges</h2>
         <dl>{prices.map((j) => <div key={j.id}><dt>{j.name}<span>{j.includes}</span></dt><dd>{jobRange(j)}</dd></div>)}</dl>

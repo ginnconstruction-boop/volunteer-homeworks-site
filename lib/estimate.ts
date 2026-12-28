@@ -4,7 +4,7 @@ export const MINIMUM = 150; // once per visit
 export const CALL_ABOVE = 1500; // bigger lists get a call instead of a number
 const MAX_QTY = 10;
 
-export type Job = { id: string; name: string; many: string; hours: [low: number, high: number]; includes: string; service: string };
+export type Job = { id: string; name: string; many: string; hours: [low: number, high: number] | null; /* null = priced from a photo */ includes: string; service: string };
 
 export const groups: { name: string; jobs: Job[] }[] = [
   {
@@ -33,6 +33,14 @@ export const groups: { name: string; jobs: Job[] }[] = [
     ],
   },
   {
+    name: "TV mounting",
+    jobs: [
+      { id: "tv-small", name: "Mount a TV up to 55 inches", many: "TVs", hours: [1.5, 2.5], includes: "On drywall over wood studs, with your mount", service: "tv-mounting" },
+      { id: "tv-large", name: "Mount a TV from 56 to 75 inches", many: "TVs", hours: [2, 3], includes: "On drywall over wood studs, with your mount", service: "tv-mounting" },
+      { id: "tv-masonry", name: "Mount a TV on brick or stone", many: "TVs", hours: null, includes: "Any size. The wall decides how long it takes", service: "tv-mounting" },
+    ],
+  },
+  {
     name: "Outside",
     jobs: [
       { id: "gate", name: "Fix a sagging gate", many: "gates", hours: [1.5, 3], includes: "One wooden gate, posts still solid", service: "deck-fence-gate-repair" },
@@ -58,14 +66,16 @@ export function readItems(raw: string[]): Picked[] {
 const dollars = (hours: number) => Math.max(MINIMUM, Math.ceil((hours * RATE) / 5) * 5);
 
 export function estimate(items: Picked[]) {
-  const hours = (i: 0 | 1) => items.reduce((sum, { job, qty }) => sum + job.hours[i] * qty, 0);
+  const hours = (i: 0 | 1) => items.reduce((sum, { job, qty }) => sum + (job.hours ? job.hours[i] * qty : 0), 0);
   const low = dollars(hours(0));
   const high = dollars(hours(1));
-  return { low, high, call: high > CALL_ABOVE };
+  return { low, high, call: high > CALL_ABOVE, priced: items.some((i) => i.job.hours), photo: items.some((i) => !i.job.hours) };
 }
 
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const range = ({ low, high }: { low: number; high: number }) => (low === high ? money(low) : `${money(low)} to ${money(high)}`);
-export const jobRange = (job: Job) => range(estimate([{ job, qty: 1 }]));
+export const jobRange = (job: Job) => (job.hours ? range(estimate([{ job, qty: 1 }])) : "Priced from a photo");
+/** One line for the request form and the email. */
+export const summary = (t: ReturnType<typeof estimate>) => (t.call ? "Price to be talked through" : !t.priced ? "To be priced from a photo" : `${range(t)}, labor only${t.photo ? ", plus the brick or stone TV, to be priced from a photo" : ""}`);
 export const itemText = ({ job, qty }: Picked) => (qty > 1 ? `${job.name}, ${qty} ${job.many}` : job.name);
 export const maxQty = MAX_QTY;

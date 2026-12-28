@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Crumbs } from "@/components/ui";
-import { estimate, itemText, range, readItems } from "@/lib/estimate";
+import { estimate, itemText, readItems, summary } from "@/lib/estimate";
 import { meta, services, site } from "@/lib/site";
 import { ContactForm } from "./form";
 
@@ -12,7 +12,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ j
   const options = [...new Set([...picked, ...services.map((s) => s.name)])];
   const items = readItems([item ?? []].flat());
   const total = estimate(items);
-  const priced = items.length ? { raw: items.map((i) => `${i.job.id}:${i.qty}`), lines: items.map(itemText), range: total.call ? null : range(total) } : null;
+  const priced = items.length ? { raw: items.map((i) => `${i.job.id}:${i.qty}`), lines: items.map(itemText), summary: summary(total) } : null;
   return (
     <div className="wrap block split contact">
       <div className="intro">

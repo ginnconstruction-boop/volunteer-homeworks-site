@@ -1,6 +1,6 @@
 "use server";
 
-import { estimate, itemText, range, readItems } from "@/lib/estimate";
+import { estimate, itemText, readItems, summary } from "@/lib/estimate";
 import { site } from "@/lib/site";
 
 export type FormState = { status: "idle" | "sent" | "error"; message?: string; values?: Record<string, string>; jobs?: string[]; attempt: number };
@@ -25,7 +25,7 @@ export async function sendRequest(prev: FormState, data: FormData): Promise<Form
   if (!key || !from) return fail(backup);
 
   const total = estimate(items);
-  const priced = items.length ? ["Instant estimate shown to the customer:", ...items.map((i) => `- ${itemText(i)}`), total.call ? "Range: none shown, asked to call" : `Range: ${range(total)}, labor only`, ""] : [];
+  const priced = items.length ? ["Instant estimate shown to the customer:", ...items.map((i) => `- ${itemText(i)}`), `Price: ${summary(total)}`, ""] : [];
   const text = [`Name: ${values.name}`, `Phone: ${values.phone || "not given"}`, `Email: ${values.email || "not given"}`, `Town: ${values.town || "not given"}`, "", ...priced, "Repairs:", ...(jobs.length ? jobs.map((j) => `- ${j}`) : ["none ticked"]), "", "Details:", values.details || "none"].join("\n");
   try {
     const res = await fetch("https://api.resend.com/emails", {
