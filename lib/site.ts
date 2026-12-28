@@ -141,7 +141,7 @@ export const services: Service[] = [
       ],
     },
     send: ["A photo of the wall and the item", "The item’s size and weight, or a link to it", "What the wall is made of, if you know", "The height you’d like"],
-    limits: "Please have the item on hand before the visit. We don’t run new wiring or hang anything that needs an electrical connection.",
+    limits: "Please have the item on hand before the visit. Lights and ceiling fans have their own page.",
     faq: [
       { q: "Do you supply the shelves or hardware?", a: "Tell us what you have in mind when you send your list. It’s usually easiest when you’ve picked the item you like, and we can talk through anchors and brackets." },
       { q: "Can you mount on tile?", a: "Often, yes. There’s always some risk of a tile cracking, so we’ll talk about placement and any spare tile before drilling." },
@@ -155,7 +155,7 @@ export const services: Service[] = [
     description: "Move-out repair lists handled together: wall patches, doors, caulk and hardware. For landlords and sellers in Hendersonville and Nashville.",
     h1: "Rental turnover repairs, one list at a time",
     intro: "Between tenants, every small repair stands between you and the next lease. Send the whole move-out list at once so the work can be planned in the right order.",
-    jobs: ["Wall patches and nail holes", "Doors, latches and knobs", "Blinds and curtain rods", "Tub, sink and counter caulk", "Loose cabinet doors and pulls", "Baseboard and trim touch-ups", "Fence and gate fixes"],
+    jobs: ["Wall patches and nail holes", "Doors, latches and knobs", "Blinds and curtain rods", "Tub, sink and counter caulk", "Loose cabinet doors and pulls", "Baseboard and trim touch-ups", "Painting and touch-ups", "Worn lights, faucets and toilets"],
     noticing: {
       heading: "The order that saves a second trip",
       body: [
@@ -165,12 +165,84 @@ export const services: Service[] = [
       ],
     },
     send: ["Your move-out list, even if it’s rough", "A few photos of each room", "The date the unit has to be ready", "How to get in: lockbox, manager or tenant"],
-    limits: "We cover the small repairs on the list. Electrical, plumbing, heating and cooling work should go to someone licensed for it.",
+    limits: "We cover small repairs and swap worn fixtures for new ones in the same place. New wiring, new plumbing, and heating and cooling work should go to someone licensed for it.",
     faq: [
       { q: "Can you work from an inspection report?", a: "Yes. Send the report or the repair list, and we’ll tell you which items we can take on and which need a different trade." },
       { q: "Do you help sellers get ready to list?", a: "Yes. The list is much the same: patched walls, doors that latch, clean caulk and tight hardware." },
     ],
     related: ["drywall-repair", "caulking-weatherproofing"],
+  },
+  {
+    slug: "interior-painting",
+    name: "Interior painting",
+    title: "Interior Painting in Hendersonville & Nashville, TN",
+    description: "One wall, one room or a few. Prep, patching and painting for small interior jobs in Hendersonville, Nashville and nearby towns.",
+    h1: "Interior painting, from one wall to a few rooms",
+    intro: "Most of a good paint job happens before the can is open. Filling, sanding, cleaning and taping decide how the finish looks a year from now.",
+    jobs: ["Accent walls", "Bedrooms, bathrooms and hallways", "Ceilings at standard height", "Baseboards, doors and trim", "Touch-ups after a drywall patch", "Move-out repainting"],
+    noticing: {
+      heading: "What changes the size of the job",
+      body: [
+        "Going from dark to light usually takes a primer or an extra coat. So does covering stains, smoke or bare patches.",
+        "Trim, doors and ceilings are separate surfaces with their own paint and prep. Decide early whether they’re part of the job.",
+        "Sheen matters. Flat paint hides wall flaws but marks easily, while satin and semi-gloss clean up better and show every bump.",
+      ],
+    },
+    send: ["Rough length, width and ceiling height", "A photo of each wall", "The color now and the color you want", "Whether the room will be empty or furnished"],
+    limits: "We paint interiors with ordinary ceiling heights. Tall stairwells, whole-house exteriors and cabinet refinishing are better suited to a painting company.",
+    faq: [
+      { q: "Do I need to empty the room?", a: "It helps. Move out small and breakable things, and tell us about heavy furniture ahead of time so we can plan to work around it." },
+      { q: "How much paint does a room need?", a: "The label on the can gives the coverage per gallon. Measure the walls, then allow for two coats. Send us the measurements and we can work it out with you." },
+    ],
+    related: ["drywall-repair", "door-trim-repair"],
+  },
+  {
+    slug: "ceiling-fan-light-replacement",
+    name: "Ceiling fan and light replacement",
+    title: "Ceiling Fan & Light Replacement, Hendersonville TN",
+    description: "Swap an old ceiling fan or light fixture for a new one in the same spot. Hendersonville, Nashville and nearby towns.",
+    h1: "Ceiling fan and light fixture replacement",
+    intro: "A new fan or light changes a room in one visit. We replace fixtures where one already exists, using the wiring that’s there.",
+    jobs: ["Old ceiling fan to new ceiling fan", "Wobbling or noisy fan replacement", "Hallway and bedroom lights", "Dining room and kitchen fixtures", "Bathroom vanity lights", "Porch lights"],
+    noticing: {
+      heading: "Check these before you buy",
+      body: [
+        "A fan needs a ceiling box rated to hold one. A box that only held a light may not be, so tell us if you’re going from a light to a fan.",
+        "Match the fan to the room. Its packaging lists the room size it’s made for, and low ceilings need a low-profile mount.",
+        "Scorched wires, a buzzing switch or a breaker that trips means stop and call a licensed electrician before anything new goes up.",
+      ],
+    },
+    send: ["A photo of the fixture you have now", "The model or a link to the new one", "The ceiling height, and whether it’s sloped", "Whether the wall switch works it today"],
+    limits: "We replace what’s already there. A light or fan in a new spot, new wiring, new switches and panel work belong with a licensed electrician.",
+    faq: [
+      { q: "Should I buy the fan first?", a: "Yes, but send us the link before you open the box. We can check it against your ceiling height and what’s there now." },
+      { q: "Why does my old fan wobble?", a: "Often it’s a loose bracket, loose blades or blades out of balance. Turn it off if it’s moving at the ceiling, because the mount itself may be loose." },
+    ],
+    related: ["interior-painting", "shelf-mirror-hardware-installation"],
+  },
+  {
+    slug: "toilet-faucet-sink-replacement",
+    name: "Toilet, faucet and sink replacement",
+    title: "Toilet & Faucet Replacement in Hendersonville, TN",
+    description: "Replace a worn toilet, faucet or sink with a new one in the same place. Hendersonville, Nashville and nearby towns.",
+    h1: "Toilet, faucet and sink replacement",
+    intro: "Same spot, new fixture. If your toilet rocks, your faucet drips or the sink is past saving, we can swap it for the one you’ve picked out.",
+    jobs: ["Toilet replacement", "Kitchen and bathroom faucets", "Bathroom sinks", "Vanity and cabinet swaps in the same footprint", "Showerheads", "Toilet seats, fill valves and flappers"],
+    noticing: {
+      heading: "Measure first, buy second",
+      body: [
+        "For a toilet, measure from the finished wall to the center of the floor bolts. That’s the rough-in, and 12 inches is the most common.",
+        "For a faucet, count the holes in the sink and measure between the outer two. The new one has to match or cover them.",
+        "A soft floor around a toilet means water has been getting under it. The floor has to be looked at before a new toilet is set.",
+      ],
+    },
+    send: ["A photo of the fixture and one of the pipes under or behind it", "The measurements above", "A link to the new fixture", "Whether the shutoff valve turns all the way off"],
+    limits: "We replace fixtures where they already are. Adding a bathroom, moving a drain or running new pipe takes a licensed plumber.",
+    faq: [
+      { q: "What if the shutoff valve doesn’t work?", a: "Tell us before the visit. A valve that won’t close changes the plan, because the water to the house may have to be off during the work." },
+      { q: "What happens to the old toilet?", a: "Ask when you send your list. Some cities pick up bulky items at the curb and some don’t, so it’s worth settling before the day of the job." },
+    ],
+    related: ["caulking-weatherproofing", "ceiling-fan-light-replacement"],
   },
 ];
 

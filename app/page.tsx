@@ -4,9 +4,9 @@ import { AreaMap } from "@/components/area-map";
 import { businessSchema, meta, services, site } from "@/lib/site";
 
 const title = "Handyman in Hendersonville & Nashville, TN | Volunteer Homeworks";
-export const metadata = { ...meta(title, "Small home repairs in Hendersonville, Nashville and Middle Tennessee: drywall, doors, trim, decks, gates, caulking and rental lists. Call 615-613-5169.", "/"), title: { absolute: title } };
+export const metadata = { ...meta(title, "Small home repairs in Hendersonville, Nashville and Middle Tennessee: painting, drywall, doors, decks, ceiling fans, toilets and faucets. Call 615-613-5169.", "/"), title: { absolute: title } };
 
-const list = ["Patch a hole in the wall", "Fix a door that sticks", "Replace bad deck boards", "Straighten a sagging gate", "Redo the tub caulk", "Hang shelves or a mirror", "Get a rental ready"];
+const list = ["Patch a hole in the wall", "Paint a room", "Fix a door that sticks", "Swap a ceiling fan or light", "Replace a toilet or faucet", "Fix a deck board or gate", "Redo the tub caulk", "Hang shelves or a mirror"];
 
 export default function Home() {
   return (
