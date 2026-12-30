@@ -10,9 +10,9 @@ type Trail = { name: string; path: string }[];
 /** The colored band with a picture at the top of every inside page. */
 export function PageHead({ trail, title, lead, scene, children }: { trail: Trail; title: string; lead?: string; scene: SceneName; children?: React.ReactNode }) {
   return (
-    <div className={`head ${tone[scene]}`}><div className="wrap head-row">
+    <div className="head"><div className="wrap head-row">
       <div className="head-text"><Crumbs trail={trail} /><h1>{title}</h1>{lead ? <p className="lead">{lead}</p> : null}{children}</div>
-      <Scene name={scene} />
+      <div className="head-art"><div className={tone[scene]}><Scene name={scene} /></div></div>
     </div></div>
   );
 }

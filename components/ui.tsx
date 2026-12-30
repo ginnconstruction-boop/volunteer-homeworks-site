@@ -10,11 +10,11 @@ export function Header() {
   return (
     <header className="header">
       <div className="wrap header-row">
-        <Link href="/" className="logo"><Image src="/logo.webp" alt="Volunteer Homeworks home page" width={83} height={80} priority unoptimized /></Link>
+        <Link href="/" className="logo"><Image src="/badge.webp" alt="Volunteer Homeworks home page" width={440} height={457} priority unoptimized /></Link>
         <nav aria-label="Main">{nav.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}</nav>
         <div className="header-cta">
           <a className="phone" href={site.tel}>{site.phone}</a>
-          <Link className="btn btn-navy" href="/contact">Request an estimate</Link>
+          <Link className="btn btn-gold" href="/contact">Request an estimate</Link>
         </div>
       </div>
     </header>
@@ -26,7 +26,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer-row">
         <div>
-          <p className="footer-name">Volunteer Homeworks</p>
+          <Image className="footer-logo" src="/badge.webp" alt="Volunteer Homeworks" width={440} height={457} unoptimized />
           <p>Handyman and property repair, based in Hendersonville, Tennessee.</p>
           <p><a href={site.tel}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a><br />{site.hours}</p>
         </div>
@@ -58,7 +58,8 @@ export function Cta({ title = "Have a list started?" }: { title?: string }) {
   return (
     <section className="cta">
       <div className="wrap cta-row">
-        <div><h2>{title}</h2><p>Send it over with a few photos, or call and talk it through.</p></div>
+        <Image className="cta-logo" src="/badge.webp" alt="" width={440} height={457} unoptimized />
+        <div className="cta-text"><h2>{title}</h2><p>Send it over with a few photos, or call and talk it through.</p></div>
         <div className="cta-actions"><Link className="btn btn-gold" href="/contact">Request an estimate</Link><a className="btn btn-line" href={site.tel}>Call {site.phone}</a></div>
       </div>
     </section>

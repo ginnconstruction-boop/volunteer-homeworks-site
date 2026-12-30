@@ -39,7 +39,7 @@ export default function Home() {
         <ul className="cards cards-3">{posts.slice(0, 3).map((p) => <PostCard key={p.slug} p={p} />)}</ul>
         <p className="more"><Link href="/blog">See all repair advice</Link></p>
       </section>
-      <section className="sage"><div className="wrap block split middle">
+      <section className="cream"><div className="wrap block split middle">
         <div>
           <h2>Hendersonville first, Nashville and beyond</h2>
           <p>We’re based in Hendersonville and work across the Nashville area, from Portland down to Murfreesboro.</p>

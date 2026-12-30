@@ -14,7 +14,7 @@ export default function Page() {
           <p>That’s the work we want. Put it all on one list and we’ll go through it together.</p></section>
         <section><h2>What to expect from us</h2><ul className="checks"><li>A straight answer when a job isn’t right for us</li><li>Care around your family, your pets and your floors</li><li>A cleaned-up work area at the end</li></ul></section>
       </div>
-      <section className="butter"><div className="wrap block narrow"><h2>No reviews yet, and we’ll say so</h2>
+      <section className="cream"><div className="wrap block narrow"><h2>No reviews yet, and we’ll say so</h2>
         <p className="lead">We’re new, so you won’t find borrowed photos or made-up testimonials here. The pictures on this site are drawings. Real job photos and real customer reviews will go up as the work gets done.</p></div></section>
       <Cta />
     </>
