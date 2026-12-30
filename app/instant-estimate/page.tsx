@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Crumbs } from "@/components/ui";
+import { PageHead } from "@/components/blocks";
 import { MINIMUM } from "@/lib/estimate";
 import { meta } from "@/lib/site";
 import { Estimator } from "./estimator";
@@ -9,13 +9,9 @@ export const metadata = meta("Instant Handyman Estimate, Hendersonville & Nashvi
 export default function Page() {
   return (
     <>
-      <div className="wrap page-head">
-        <Crumbs trail={[{ name: "Instant estimate", path: "/instant-estimate" }]} />
-        <h1>See a price range before you call</h1>
-        <p className="lead">Add the jobs on your list. The range updates as you go, and we don’t ask for your name or number to show it.</p>
-      </div>
+      <PageHead trail={[{ name: "Instant estimate", path: "/instant-estimate" }]} title="See a price range before you call" lead="Add the jobs on your list. The range updates as you go, and we don’t ask for your name or number to show it." scene="paint" />
       <Estimator />
-      <div className="tint"><div className="wrap block split">
+      <div className="mist"><div className="wrap block split">
         <section className="prose">
           <h2>How the range works</h2>
           <p>Each range covers the labor for a typical version of that job. The low end is a simple one. The high end allows for the usual snags, such as rusted bolts or an extra coat.</p>

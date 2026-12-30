@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Scene } from "@/components/scenes";
 import { Crumbs } from "@/components/ui";
 import { estimate, itemText, readItems, summary } from "@/lib/estimate";
 import { meta, services, site } from "@/lib/site";
@@ -14,7 +15,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ j
   const total = estimate(items);
   const priced = items.length ? { raw: items.map((i) => `${i.job.id}:${i.qty}`), lines: items.map(itemText), summary: summary(total) } : null;
   return (
-    <div className="wrap block split contact">
+    <div className="contact-page"><div className="wrap block split contact">
       <div className="intro">
         <Crumbs trail={[{ name: "Request an estimate", path: "/contact" }]} />
         <h1>Request an estimate</h1>
@@ -28,7 +29,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ j
         <h2>Photos help</h2>
         <p>Add a wide shot and a close-up of each repair to the form. If you have more than four, email the rest.</p>
         <p><Link href="/service-area">See where we work</Link></p>
+        <Scene name="list" />
       </div>
-    </div>
+    </div></div>
   );
 }
