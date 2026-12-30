@@ -26,6 +26,7 @@ export type Service = {
   slug: string; name: string; title: string; description: string; h1: string; intro: string;
   jobs: string[]; noticing: { heading: string; body: string[] }; send: string[]; limits: string; limitsHeading?: string;
   faq: { q: string; a: string }[]; related: string[];
+  quoteTowns?: string[]; // set = the page has its own price quote form and names these towns
 };
 
 export const services: Service[] = [
@@ -197,6 +198,33 @@ export const services: Service[] = [
       { q: "Do you help sellers get ready to list?", a: "Yes. The list is much the same: patched walls, doors that latch, clean caulk and tight hardware." },
     ],
     related: ["drywall-repair", "caulking-weatherproofing"],
+  },
+  {
+    slug: "junk-removal",
+    name: "Junk removal and haul-away",
+    title: "Junk Removal & Haul-Away in Hendersonville, TN",
+    description: "Old furniture, garage clutter, yard debris and leftover building material hauled away. Send photos for a price in Hendersonville, Gallatin and nearby.",
+    h1: "Junk and trash, hauled away",
+    intro: "Got a pile that needs to go? Tell us what it is, send a few photos and we’ll give you a price. If it’s easier to talk, call.",
+    jobs: ["Old furniture and mattresses", "Garage, shed and attic clean-outs", "Things left behind after a move or a tenant", "Brush, limbs and yard debris", "Old fence panels, deck boards and trim", "Leftover building material"],
+    noticing: {
+      heading: "What sets the price",
+      body: [
+        "Space comes first. How much of the truck or trailer your pile fills matters more than how many pieces are in it.",
+        "Weight comes next. Concrete, dirt, shingles and wet wood are heavy for their size, and disposal sites often charge by the ton.",
+        "Then there’s the carry. A pile by the driveway is quicker to load than the same pile up a flight of stairs or behind a fence.",
+      ],
+    },
+    send: ["A photo of the whole pile from a few steps back", "A photo of anything large or heavy", "Where it is, such as the garage, the yard or upstairs", "Any stairs, gates or tight turns on the way out", "Your town or neighborhood"],
+    limitsHeading: "What we can’t take",
+    limits: "No paint, solvents, fuel, pesticides, propane tanks, asbestos or medical waste. Your county can tell you where to take those. Ask us first about tires, electronics, and anything with refrigerant in it, such as a fridge or window air conditioner.",
+    faq: [
+      { q: "Can you price it from photos?", a: "Usually, if they show the whole pile. If there’s more behind it or underneath, say so, because that can change the price." },
+      { q: "Do I need to sort it first?", a: "Just keep paint, chemicals and anything you want to keep well away from the pile. It helps to know if there’s metal, wood or yard debris in the mix." },
+      { q: "Can you haul things away on the same visit as a repair?", a: "Ask when you send your list. Mention both, and include photos of the repair and the pile." },
+    ],
+    related: ["rental-turnover-repairs", "deck-fence-gate-repair"],
+    quoteTowns: ["Hendersonville", "Gallatin", "White House", "Madison", "East Nashville", "Inglewood"],
   },
   {
     slug: "interior-painting",

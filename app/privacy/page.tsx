@@ -8,9 +8,9 @@ export default function Page() {
     <div className="wrap block prose">
       <Crumbs trail={[{ name: "Privacy", path: "/privacy" }]} />
       <h1>Privacy</h1>
-      <p>Updated December 28, 2026</p>
+      <p>Updated December 29, 2026</p>
       <h2>What we collect</h2>
-      <p>When you use the estimate form, we receive what you type: your name, phone number, email address, town and the details of the job. If you came from the price page, we also get the jobs you picked there. This website doesn’t use advertising or tracking cookies.</p>
+      <p>When you use the estimate form, we receive what you type: your name, phone number, email address, town and the details of the job. If you came from the price page, we also get the jobs you picked there. If you add photos, they’re made smaller in your browser first, which also removes any location saved in them. This website doesn’t use advertising or tracking cookies.</p>
       <h2>How we use it</h2>
       <p>We use it to answer you, prepare an estimate and do the work. We don’t sell it.</p>
       <h2>Who handles it</h2>

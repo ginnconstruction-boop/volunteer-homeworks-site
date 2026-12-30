@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   poweredByHeader: false,
+  experimental: { serverActions: { bodySizeLimit: "4mb" } }, // room for four shrunk photos
   async redirects() {
     return [
       { source: "/book-appointment", destination: "/contact", permanent: true },

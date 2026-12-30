@@ -26,7 +26,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ j
         <p className="big"><a href={site.tel}>{site.phone}</a></p>
         <p><a href={`mailto:${site.email}`}>{site.email}</a><br />{site.hours}</p>
         <h2>Photos help</h2>
-        <p>Email a wide shot and a close-up of each repair. Please don’t include people or anything private.</p>
+        <p>Add a wide shot and a close-up of each repair to the form. If you have more than four, email the rest.</p>
         <p><Link href="/service-area">See where we work</Link></p>
       </div>
     </div>
