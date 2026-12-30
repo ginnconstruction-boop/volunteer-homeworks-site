@@ -224,7 +224,7 @@ export const services: Service[] = [
       { q: "Can you haul things away on the same visit as a repair?", a: "Ask when you send your list. Mention both, and include photos of the repair and the pile." },
     ],
     related: ["rental-turnover-repairs", "deck-fence-gate-repair"],
-    quoteTowns: ["Hendersonville", "Gallatin", "White House"], // Nashville areas need a Metro hauling permit first (Metro Code 10.20.100)
+    quoteTowns: ["Hendersonville", "Gallatin", "White House", "Madison", "East Nashville", "Inglewood"],
   },
   {
     slug: "interior-painting",
