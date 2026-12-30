@@ -10,11 +10,11 @@ export async function sendRequest(prev: FormState, data: FormData): Promise<Form
   const values = { name: get("name", 100).replace(/[\r\n]+/g, " "), phone: get("phone", 40), email: get("email", 200), town: get("town", 100), details: get("details", 4000) };
   const jobs = data.getAll("job").map((j) => String(j).slice(0, 80)).slice(0, 20);
   const items = readItems(data.getAll("item").map(String)); // priced again here, never taken from the browser
-  const photos: { filename: string; content: string }[] = [];
+  const photos: { filename: string; content: string; content_type: string }[] = [];
   for (const f of data.getAll("photo").slice(0, 4)) {
     if (typeof f === "string" || !f.size || f.size > 1_000_000) continue;
     const bytes = Buffer.from(await f.arrayBuffer());
-    if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) photos.push({ filename: `photo-${photos.length + 1}.jpg`, content: bytes.toString("base64") }); // real JPEGs only
+    if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) photos.push({ filename: `photo-${photos.length + 1}.jpg`, content: bytes.toString("base64"), content_type: "image/jpeg" }); // real JPEGs only
   }
   const attempt = prev.attempt + 1;
   const fail = (message: string): FormState => ({ status: "error", message, values, jobs, attempt });
