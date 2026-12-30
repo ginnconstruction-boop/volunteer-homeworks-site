@@ -45,7 +45,7 @@ a { color: var(--navy); text-underline-offset: .2em; text-decoration-color: var(
 .field { display: block; font-weight: 600; margin-bottom: 1rem; }
 .field input, .field textarea { display: block; width: 100%; margin-top: .35rem; padding: .7rem .8rem; border: 1px solid #75859a; border-radius: 4px; font: inherit; font-weight: 400; color: inherit; background: #fff; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .hint { margin-top: -.5rem; font-size: .95rem; }
-.error { background: #fdecea; border-left: 4px solid #a32018; color: #7a1712; padding: .8rem 1rem; }
+.sent:focus, .error:focus { outline: none; } .error { background: #fdecea; border-left: 4px solid #a32018; color: #7a1712; padding: .8rem 1rem; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .split .prose h2 { margin-top: 0; }
 .checks { list-style: none; padding: 0; } .checks li { border-bottom: 1px solid var(--rule); padding: .6rem 0 .6rem 2rem; margin: 0; position: relative; }

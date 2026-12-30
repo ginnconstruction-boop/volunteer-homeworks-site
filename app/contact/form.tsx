@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { Photos } from "@/components/photos";
 import { sendRequest, type FormState } from "./actions";
 
@@ -8,13 +8,20 @@ export function ContactForm({ options, picked, priced, quote = false }: { quote?
   const [state, action, pending] = useActionState<FormState, FormData>(sendRequest, { status: "idle", attempt: 0 });
   const [photos, setPhotos] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
-  if (state.status === "sent") return <div className="paper" role="status"><h2>Request sent</h2><p>{quote ? "Your details are" : "Your list is"} on the way to us. To add more photos, email them to volunteerhomeworks@gmail.com.</p></div>;
+  const top = useRef<HTMLDivElement & HTMLParagraphElement>(null);
+  // The form gets shorter once it sends, so bring the result (or the error) back into view.
+  useEffect(() => {
+    if (state.status === "idle") return;
+    top.current?.scrollIntoView({ block: "center" });
+    top.current?.focus({ preventScroll: true });
+  }, [state]);
+  if (state.status === "sent") return <div className="paper sent" role="status" ref={top} tabIndex={-1}><h2>Request sent</h2><p>{quote ? "Your details are" : "Your list is"} on the way to us. To add more photos, email them to volunteerhomeworks@gmail.com.</p></div>;
   const v = state.values ?? {};
   const jobs = state.jobs ?? picked;
   return (
     <form className="paper" action={action} key={state.attempt}>
       <h2>{quote ? "Get a price quote" : "Your repair list"}</h2>
-      {state.message ? <p className="error" role="alert">{state.message}</p> : null}
+      {state.message ? <p className="error" role="alert" ref={top} tabIndex={-1}>{state.message}</p> : null}
       {priced ? (
         <div className="priced">
           <h3>From your price range</h3>
